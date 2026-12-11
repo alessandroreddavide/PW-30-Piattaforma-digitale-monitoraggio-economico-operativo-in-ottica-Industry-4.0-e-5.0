@@ -12,10 +12,17 @@ dal lunedì al venerdì dalle 6 alle 22. Macchine, costi e parametri sono ipotes
 - `frontend/`: dashboard (Angular, Angular Material, ECharts)
 - `database/`: schema, dati iniziali e un file CSV di esempio (PostgreSQL)
 
+## Requisiti
+- Docker Desktop, o Docker con Compose v2 (basta questo per avviare tutto)
+- Git, per scaricare il progetto
+- Solo per i test: Python 3.14 e Node.js 22
+
 ## Avvio
-Serve Docker Desktop, o Docker con Compose v2. Dalla radice del repository, in Git Bash o in un terminale Linux/macOS:
+Si scarica il progetto e, dalla sua cartella, in Git Bash o in un terminale Linux/macOS:
 
 ```bash
+git clone https://github.com/alessandroreddavide/PW-30-Piattaforma-digitale-monitoraggio-economico-operativo-in-ottica-Industry-4.0-e-5.0.git pw30
+cd pw30
 cp .env.example .env
 docker compose up --build -d
 docker compose logs -f generator
@@ -26,6 +33,8 @@ compare `Completato` i dati sono pronti.
 
 - Dashboard: http://localhost:8080
 - Documentazione delle API: http://localhost:8010/api/docs
+
+Se una porta è già occupata si cambia in `.env` (`PORTA_FRONTEND`, `PORTA_BACKEND`, `PORTA_DB`).
 
 Comandi utili:
 
